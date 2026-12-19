@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nowshad Alam portfolio</title>
+<meta name="claude:search" content="A visual one-page portfolio for a QA engineer. It opens on a dark hero with key figures and phone mockups, then shows Pulse, a personal Android app, through screens, an automation flow diagram and icon tiles, followed by QA work as an icon grid and the qa-sweep testing skill as a rank tree and three-ring diagram. It reads like an infographic-style developer portfolio or case study page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121518);--alt:light-dark(#eef1f0,#1a1f22);--ink:light-dark(#111518,#eef2f1);--soft:light-dark(#56606a,#a9b3b8);
+--line:light-dark(#d9dfdd,#2c3438);--teal:light-dark(#0b8574,#3fd0b8);--tealbg:light-dark(#d9f1ec,#123a34);--dark:#0f1417;--on:#eef2f1;--hi:#3fd0b8;--warm:light-dark(#b8640c,#f0a24a);--onteal:light-dark(#ffffff,#05211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.gal:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--alt)}
+h1,h2,h3{margin:0;line-height:1.06;font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:18px;line-height:1.25;font-weight:700}
+p{margin:0}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--teal);margin-bottom:12px}
+.sub{font-size:clamp(17px,1.7vw,20px);color:var(--soft);margin-top:12px;max-width:60ch}
+.ico svg{width:22px;height:22px;stroke-width:2}
+/* hero */
+.hero{background:var(--dark);color:var(--on)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .kick{color:var(--hi)}
+.hero h1{font-size:clamp(44px,7vw,72px)}
+.hero .tag{font-size:clamp(19px,2.1vw,24px);margin-top:14px;max-width:26ch;color:#c9d3d2}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.stats div{border-top:2px solid var(--hi);padding-top:10px;font-size:14.5px;color:#aebbba;line-height:1.35}
+.stats b{display:block;font-size:clamp(34px,4.4vw,48px);line-height:1;color:#fff;margin-bottom:6px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;color:#fff;text-decoration:none;font-weight:600}
+.btn.main{background:var(--hi);border-color:var(--hi);color:#08201c}
+.btn svg{width:18px;height:18px}
+.fan{display:flex;justify-content:center;align-items:flex-end}
+.fan img{width:clamp(118px,15vw,205px);border-radius:24px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+.fan img:nth-child(2){width:clamp(138px,17.5vw,236px);margin:0 -5%;position:relative;z-index:2}
+.fan img:nth-child(1),.fan img:nth-child(3){margin-bottom:28px;opacity:.92}
+@media(max-width:800px){.hgrid{grid-template-columns:minmax(0,1fr)}.fan img{width:31vw}.fan img:nth-child(2){width:36vw}}
+@media(max-width:420px){.stats{gap:10px}.stats div{font-size:13px}.stats b{font-size:30px}}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:var(--dark);border-top:1px solid #253035;display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;min-height:44px;display:flex;align-items:center;color:#dfe7e6;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
+nav a:hover{background:#243036}
+/* sources -> pulse */
+.merge{display:grid;grid-template-columns:minmax(0,1.3fr) 64px minmax(0,1fr);gap:12px;align-items:center;margin-top:34px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px}
+.srcs span{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:var(--alt);font-weight:600;font-size:15px}
+.alt .srcs span{background:var(--bg)}
+.srcs svg{width:18px;height:18px;color:var(--soft)}
+.arrow{display:grid;place-items:center;color:var(--teal)}
+.arrow svg{width:40px;height:40px}
+.one{background:var(--teal);color:var(--onteal);border-radius:18px;padding:20px 22px}
+.one b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}
+.one span{font-size:15px;opacity:.92}
+@media(max-width:760px){.merge{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg)}}
+/* gallery */
+.galhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:48px}
+.galhead div{display:flex;gap:8px}
+.galhead button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 14px}
+.gal figure{flex:0 0 auto;width:clamp(168px,42vw,226px);margin:0;scroll-snap-align:start}
+.gal figure.wide{width:clamp(320px,84vw,452px)}
+.gal img{border-radius:24px;box-shadow:0 16px 34px -18px rgba(0,0,0,.45)}
+.gal figcaption{margin-top:12px;font-size:14.5px;line-height:1.4;color:var(--soft)}
+.gal figcaption b{display:block;color:var(--ink);font-size:16px}
+.note{font-size:13px;color:var(--soft)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.tile{background:var(--alt);border-radius:16px;padding:18px}
+.alt .tile{background:var(--bg)}
+.tile .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--tealbg);color:var(--teal);margin-bottom:12px}
+.tile p{font-size:15px;color:var(--soft);margin-top:4px;line-height:1.4}
+.sec{margin-top:56px}
+.sec>h3{font-size:22px}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:20px}
+.st{flex:1 1 0;background:var(--alt);border-radius:14px;padding:14px;text-align:center;font-size:14px;color:var(--soft);line-height:1.35}
+.st b{display:block;color:var(--ink);font-size:15.5px;margin:6px 0 2px}
+.st .ico{color:var(--teal);display:flex;justify-content:center}
+.st.end{background:var(--teal);color:var(--onteal)}.st.end b,.st.end .ico{color:var(--onteal)}
+.fa{flex:0 0 28px;display:grid;place-items:center;color:var(--teal)}
+.fa svg{width:20px;height:20px}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.br{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.br .ico{color:var(--warm);flex:none}
+@media(max-width:1020px){.flow{flex-direction:column}.fa{flex-basis:26px}.fa svg{transform:rotate(90deg)}.st{display:grid;grid-template-columns:30px minmax(0,1fr);text-align:left;column-gap:10px;align-items:center}.st b{margin:0}.st .ico{grid-row:span 2}.branches{grid-template-columns:minmax(0,1fr)}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.badges li{padding:7px 13px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px}
+.badges li span{opacity:.7;font-weight:500}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--soft)}
+td:first-child{font-weight:700}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.case{border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pill{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tealbg);color:var(--teal)}
+.pill.plan{background:color-mix(in srgb,var(--warm) 18%,transparent);color:var(--warm)}
+.case p{font-size:15px;line-height:1.4}
+.case p span{display:block;font-size:13px;font-weight:700;color:var(--soft);text-transform:none}
+@media(max-width:860px){.cases{grid-template-columns:minmax(0,1fr)}}
+/* platforms */
+.plats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.plat{background:var(--dark);color:var(--on);border-radius:16px;padding:18px}
+.plat .ico{color:var(--hi)}
+.plat b{display:block;font-size:18px;margin-top:10px}
+.plat span{font-size:14px;color:#aebbba}
+@media(max-width:860px){.plats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* sweep */
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:30px;align-items:start}
+@media(max-width:860px){.sw{grid-template-columns:minmax(0,1fr)}}
+.tree{display:flex;flex-direction:column;gap:0}
+.lv{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px;border:1.5px solid var(--line)}
+.lv b{font-size:16.5px}.lv span{font-size:14px;color:var(--soft)}
+.lv .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--teal);color:var(--onteal);font-weight:800}
+.lv:nth-child(3){margin-left:6%}.lv:nth-child(5){margin-left:12%}.lv:nth-child(7){margin-left:18%}
+.tl{height:14px;border-left:2px solid var(--teal);margin-left:calc(var(--d) + 31px)}
+.rings{max-width:460px}
+.rg{border-radius:22px;padding:14px 14px 14px}
+.rg>span{display:block;font-weight:700;font-size:15px;line-height:1.3;margin:0 4px 12px}
+.r3{background:color-mix(in srgb,var(--teal) 12%,var(--bg))}
+.r2{background:color-mix(in srgb,var(--teal) 24%,var(--bg))}
+.r1{background:color-mix(in srgb,var(--teal) 40%,var(--bg))}
+.core{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 12px;text-align:center;font-weight:800;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.nums div{font-size:14px;color:var(--soft);line-height:1.3;border-top:2px solid var(--teal);padding-top:8px}
+.nums b{display:block;font-size:clamp(30px,3.6vw,42px);color:var(--ink);line-height:1;margin-bottom:4px}
+@media(max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.walk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px;padding:0;list-style:none;counter-reset:s}
+.walk li{counter-increment:s;background:var(--bg);border-radius:12px;padding:12px;font-size:14px;line-height:1.3;color:var(--soft)}
+.walk li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;margin-bottom:8px}
+.walk b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:760px){.walk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;margin-top:22px}
+.sk h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sk h3 .ico{color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{padding:5px 11px;border-radius:999px;background:var(--alt);font-size:14.5px}
+footer{background:var(--dark);color:var(--on)}
+footer a{color:var(--hi)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap hgrid">
+    <div>
+      <div class="kick">QA engineer · Dhaka, UTC+6</div>
+      <h1>Nowshad Alam</h1>
+      <p class="tag">I test web, mobile and APIs, and build tools that turn scattered work data into decisions.</p>
+      <div class="stats">
+        <div><b>9</b>automations in Pulse, my Android app</div>
+        <div><b>4</b>platforms tested: web, iOS, Android, backend</div>
+        <div><b>13</b>kinds of bug mistakes mapped in qa-sweep</div>
+      </div>
+      <div class="links">
+        <a class="btn main" href="#pulse">See Pulse</a>
+        <a class="btn" href="https://github.com/dAVinci080/qa-sweep"><i data-lucide="github"></i>qa-sweep</a>
+      </div>
+    </div>
+    <div class="fan">
+      <img src="images/02-session-bug.webp" alt="Pulse screen for a possible bug found in an AI session" width="602" height="1300">
+      <img src="images/01-qa-tab.webp" alt="Pulse QA tab ranking what needs attention" width="602" height="1302">
+      <img src="images/04-overview-week.webp" alt="Pulse overview of the week and open bugs" width="602" height="1302">
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><a href="#pulse">Pulse</a><a href="#flow">How it works</a><a href="#testing">Testing</a><a href="#qa">QA work</a><a href="#sweep">qa-sweep</a><a href="#skills">Skills</a></nav>
+
+<section class="band" id="pulse">
+  <div class="wrap">
+    <div class="kick"><i data-lucide="smartphone"></i>Personal Android app · MVP in use</div>
+    <h2>Pulse: all my work in one view</h2>
+    <p class="sub">Work lives in too many places, so bugs get forgotten. Pulse pulls it together and ranks what to do next.</p>
+
+    <div class="merge">
+      <div class="srcs">
+        <span><i data-lucide="message-square"></i>Team chat</span>
+        <span><i data-lucide="ticket"></i>Tickets</span>
+        <span><i data-lucide="siren"></i>Error monitoring</span>
+        <span><i data-lucide="git-branch"></i>Code hosting</span>
+        <span><i data-lucide="pen-tool"></i>Design</span>
+        <span><i data-lucide="mail"></i>Mail</span>
+        <span><i data-lucide="messages-square"></i>Work groups</span>
+        <span><i data-lucide="bot"></i>AI chats</span>
+      </div>
+      <div class="arrow"><i data-lucide="arrow-right"></i></div>
+      <div class="one"><b>One ranked, actionable view</b><span>Nothing found gets lost. Nothing waits unseen.</span></div>
+    </div>
+
+    <div class="galhead">
+      <h3>Screens</h3>
+      <div><button type="button" id="prev" aria-label="Previous screen"><i data-lucide="chevron-left"></i></button><button type="button" id="next" aria-label="Next screen"><i data-lucide="chevron-right"></i></button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Pulse screens, scroll sideways">
+      <figure><img src="images/01-qa-tab.webp" alt="QA tab with progress and items to retest" width="602" height="1302" loading="lazy"><figcaption><b>QA tab</b>Ranked by urgency, not just severity</figcaption></figure>
+      <figure><img src="images/02-session-bug.webp" alt="A possible bug from an AI session with checks and choices" width="602" height="1300" loading="lazy"><figcaption><b>Unreported bug</b>Caught in an AI session, checked before I decide</figcaption></figure>
+      <figure><img src="images/03-evidence.webp" alt="Bug evidence with names hidden before sharing" width="602" height="1302" loading="lazy"><figcaption><b>Evidence</b>Ready to share, names hidden first</figcaption></figure>
+      <figure><img src="images/04-overview-week.webp" alt="Overview of the week as squares per day and open bugs" width="602" height="1302" loading="lazy"><figcaption><b>Overview</b>The week as a picture</figcaption></figure>
+      <figure class="wide"><img src="images/05-setup-and-lock.webp" alt="Pairing screen and lock screen" width="1234" height="1302" loading="lazy"><figcaption><b>Setup and lock</b>Pair with the PC by code; locks after 5 minutes</figcaption></figure>
+    </div>
+    <p class="note">Mockup content is made up.</p>
+
+    <div class="sec">
+      <h3>What it does</h3>
+      <div class="tiles">
+        <div class="tile"><div class="ico"><i data-lucide="layout-dashboard"></i></div><h3>Hourly overview</h3><p>Built from every connected source</p></div>
+        <div class="tile"><div class="ico"><i data-lucide="list-ordered"></i></div><h3>QA tab</h3><p>What's urgent now, plus bugs never reported</p></div>
+        <div class="tile"><div class="ico"><i data-lucide="chart-column"></i></div><h3>Weekly report</h3><p>Built by itself, with a one-picture infographic</p></div>
+        <div class="tile"><div class="ico"><i data-lucide="calendar-check"></i></div><h3>Daily update</h3><p>Drafted in my style, sent after I confirm</p></div>
+        <div class="tile"><div class="ico"><i data-lucide="terminal"></i></div><h3>Claude tab</h3><p>Run and answer AI coding sessions from the phone</p></div>
+        <div class="tile"><div class="ico"><i data-lucide="folder-open"></i></div><h3>Files</h3><p>Browse PC folders, read only</p></div>
+      </div>
+    </div>
+
+    <div class="sec" id="flow">
+      <h3>How the data flows</h3>
+      <div class="flow">
+        <div class="st"><div class="ico"><i data-lucide="layers"></i></div><b>Sources</b>read only</div>
+        <div class="fa"><i data-lucide="arrow-right"></i></div>
+        <div class="st"><div class="ico"><i data-lucide="refresh-cw"></i></div><b>Hourly sync</b>on a schedule</div>
+        <div class="fa"><i data-lucide="arrow-right"></i></div>
+        <div class="st"><div class="ico"><i data-lucide="database"></i></div><b>Local archives</b>on my PC</div>
+        <div class="fa"><i data-lucide="arrow-right"></i></div>
+        <div class="st"><div class="ico"><i data-lucide="sparkles"></i></div><b>AI overview</b>changed items only</div>
+        <div class="fa"><i data-lucide="arrow-right"></i></div>
+        <div class="st"><div class="ico"><i data-lucide="list-ordered"></i></div><b>Urgency rank</b>one tap overrides</div>
+        <div class="fa"><i data-lucide="arrow-right"></i></div>
+        <div class="st end"><div class="ico"><i data-lucide="smartphone"></i></div><b>Phone</b>over a private network</div>
+      </div>
+      <div class="branches">
+        <div class="br"><span class="ico"><i data-lucide="bell-ring"></i></span>AI session asks a question → phone alarm</div>
+        <div class="br"><span class="ico"><i data-lucide="circle-check"></i></span>End of day → draft update → I confirm → team site</div>
+        <div class="br"><span class="ico"><i data-lucide="file-search"></i></span>New session logs → possible unreported bugs</div>
+      </div>
+      <details>
+        <summary>All 9 automations</summary>
+        <div class="tw"><table><thead><tr><th>Automation</th><th>Starts when</th></tr></thead><tbody id="auto"></tbody></table></div>
+      </details>
+      <ul class="badges">
+        <li>Rust <span>server, sync</span></li><li>Slint <span>UI</span></li><li>Kotlin <span>Android</span></li><li>Python <span>being replaced</span></li><li>Claude Code <span>headless, hooks</span></li>
+      </ul>
+      <p class="note" style="margin-top:12px">My part: the product decisions, which automations exist, the screens, and the build order.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="testing">
+  <div class="wrap">
+    <div class="kick"><i data-lucide="flask-conical"></i>Testing Pulse</div>
+    <h2>Tested while it grows</h2>
+    <div class="tiles">
+      <div class="tile"><div class="ico"><i data-lucide="git-compare"></i></div><h3>Compare before switching</h3><p>Old and new sync get the same real data; outputs must match</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="search-check"></i></div><h3>No false alarms</h3><p>Each "unreported" bug is checked against tickets by meaning</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="file-text"></i></div><h3>Spec before code</h3><p>Every phase approved before it's built</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="smartphone"></i></div><h3>Real-phone checks first</h3><p>Caught a toolchain version that crashed at startup</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="eye-off"></i></div><h3>Made-up test data</h3><p>Sensitive bugs show a generic line on the lock screen</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="accessibility"></i></div><h3>Accessible</h3><p>48 dp tap areas, screen-reader path for swipes</p></div>
+    </div>
+    <div class="sec" style="margin-top:44px">
+      <h3>Three problems I designed around</h3>
+      <div class="cases">
+        <div class="case"><span class="pill plan">Planned</span><h3>Replace a data pipeline safely</h3><p><span>Problem</span>Python syncs must move to Rust without breaking anything</p><p><span>Approach</span>Same inputs to both, compare outputs, keep the old one as backup</p></div>
+        <div class="case"><span class="pill">Designed and approved</span><h3>Find bugs never reported</h3><p><span>Problem</span>Bugs from tests and AI sessions never reached a ticket</p><p><span>Approach</span>Cross-check sessions, regression checks and tickets by meaning</p></div>
+        <div class="case"><span class="pill">Designed and approved</span><h3>Urgent now, not just severe</h3><p><span>Problem</span>Severity alone buries today's work</p><p><span>Approach</span>Show impact and urgency, each with a one-line reason</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="qa">
+  <div class="wrap">
+    <div class="kick"><i data-lucide="briefcase"></i>Current role</div>
+    <h2>QA engineer on a social media platform</h2>
+    <div class="plats">
+      <div class="plat"><span class="ico"><i data-lucide="globe"></i></span><b>Web</b><span>Next.js</span></div>
+      <div class="plat"><span class="ico"><i data-lucide="smartphone"></i></span><b>iOS and Android</b><span>React Native</span></div>
+      <div class="plat"><span class="ico"><i data-lucide="server"></i></span><b>Backend</b><span>Django REST, WebSockets</span></div>
+      <div class="plat"><span class="ico"><i data-lucide="shield-check"></i></span><b>Admin</b><span>Moderation dashboard</span></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="ico"><i data-lucide="network"></i></div><h3>Front end or backend?</h3><p>Pinpointed with network traces, raw API responses and error data</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="database"></i></div><h3>Test data tools</h3><p>Bulk account script, auto-read sign-up codes, chat generator</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="list-checks"></i></div><h3>Regression suite</h3><p>Playwright and Node.js; every confirmed bug becomes a check</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="rocket"></i></div><h3>Release verification</h3><p>Before and after each release, against a production baseline</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="gauge"></i></div><h3>Load and stress</h3><p>k6 suite, including WebSockets</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="accessibility"></i></div><h3>Accessibility</h3><p>WCAG 2.1 AA with NVDA and JAWS</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="languages"></i></div><h3>Languages and browsers</h3><p>Localization, both themes, Safari's WebKit</p></div>
+      <div class="tile"><div class="ico"><i data-lucide="file-text"></i></div><h3>Clear reports</h3><p>Jira-ready bugs, infographic reports, plain summaries</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Earlier: full QA of a company website, from Figma accuracy to speed, accessibility and SEO.</p>
+  </div>
+</section>
+
+<section class="band alt" id="sweep">
+  <div class="wrap">
+    <div class="kick"><i data-lucide="github"></i>Open source · Claude Code skill</div>
+    <h2>qa-sweep: one bug, its whole family</h2>
+    <p class="sub">Started from my idea of ranking bugs like animals, then checking the relatives too.</p>
+    <div class="sw">
+      <div>
+        <h3 style="margin-bottom:12px">Every rule has a rank</h3>
+        <div class="tree">
+          <div class="lv"><span class="n">1</span><div><b>Area</b> <span>14 of them, like forms or money</span></div></div>
+          <div class="tl" style="--d:0%"></div>
+          <div class="lv"><span class="n">2</span><div><b>Thing</b> <span>what's on the screen</span></div></div>
+          <div class="tl" style="--d:6%"></div>
+          <div class="lv"><span class="n">3</span><div><b>Action</b> <span>what the user does</span></div></div>
+          <div class="tl" style="--d:12%"></div>
+          <div class="lv"><span class="n">4</span><div><b>Rule</b> <span>what must be true, plus variations</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Then it widens in three rings</h3>
+        <div class="rings" role="img" aria-label="Three rings around the bug: same rule in other places, same kind of thing, same harm to the user">
+          <div class="rg r3"><span>Ring 3 · Same harm to the user</span>
+            <div class="rg r2"><span>Ring 2 · Same kind of thing</span>
+              <div class="rg r1"><span>Ring 1 · Same rule, other places</span>
+                <div class="core">The bug</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="walk">
+      <li><b>Find the mistake</b>1 of 13 kinds</li>
+      <li><b>Hunt it</b>everywhere first</li>
+      <li><b>Widen</b>three rings</li>
+      <li><b>Walk</b>17 stops</li>
+      <li><b>Report</b>you confirm, then it's a check</li>
+    </ol>
+    <div class="nums">
+      <div><b>13</b>kinds of original mistake</div>
+      <div><b>14</b>areas of test rules</div>
+      <div><b>17</b>stops on the product walk</div>
+      <div><b>4</b>depths, glance to full</div>
+    </div>
+    <p class="note" style="margin-top:18px">Tests and reports only, never edits code. Learns from its own mistakes, and shares lessons only after the tester sees the exact text. <a href="https://github.com/dAVinci080/qa-sweep">github.com/dAVinci080/qa-sweep</a></p>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><p style="font-weight:600">Nowshad Alam · QA engineer · <a href="https://github.com/dAVinci080">github.com/dAVinci080</a></p></div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const auto=[["Hourly sync","On a schedule"],["Hourly overview","The sync finds changes"],["Urgency ranking","New data arrives"],["Auto cross-off","I finish the exact item elsewhere"],["Daily progress update","End of the work day, after I confirm"],["Weekly report","End of the week, or any day so far"],["Unreported-bug detection","New AI-session logs each hour"],["Work-chat reading","Phone notifications from chats I chose"],["Alarms","An AI question, a critical bug, or a fast-growing error"]];
+document.getElementById('auto').innerHTML=auto.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('');
+const sk=[["network","Web, API and data",["REST APIs","WebSockets","JSON","HTTP","Chrome DevTools","Network analysis","Test data generation","Auth and OTP flows","Push notifications"]],
+["wrench","Automation and tools",["Playwright","JavaScript","Node.js","k6","Claude Code","Git","Jira","Sentry","Figma"]],
+["list-checks","Quality process",["Test planning","Test case design","Given/When/Then","Bug reporting","Defect triage","Root cause analysis","Fault isolation"]],
+["flask-conical","Testing types",["Functional","Regression","API","End-to-end","Exploratory","Performance and load","Security","Accessibility","Localization","Cross-browser","Release verification"]],
+["shield-check","Standards",["WCAG 2.1 AA","ADA","OWASP Top 10 concepts"]]];
+document.getElementById('sk').innerHTML=sk.map(g=>'<div><h3><span class="ico"><i data-lucide="'+g[0]+'"></i></span>'+esc(g[1])+'</h3><ul class="chips">'+g[2].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>').join('');
+try{window.lucide&&lucide.createIcons()}catch(e){}
+const gal=document.getElementById('gal');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*((f?f.getBoundingClientRect().width:220)+22),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+}
+</script>
+</body>
+</html>
